@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import Patient, VitalSign, Device
 
-# Register your models here.
+admin.site.register(Patient)
+admin.site.register(VitalSign)
+admin.site.register(Device)
