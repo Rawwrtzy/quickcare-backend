@@ -1,13 +1,14 @@
 from django.contrib import admin
 from django.urls import path, include
-from rest_framework.authtoken import views
+from rest_framework.authtoken.views import obtain_auth_token
 
 urlpatterns = [
-    # Fixed: Changed 'admin_urls' to 'urls'
-    path('admin/', admin.site.urls), 
+    # The default Django admin panel
+    path('admin/', admin.site.urls),
     
-    path('api/', include('api.urls')),
+    # Routes all traffic starting with /api/ to your api/urls.py file
+    path('api/', include('api.urls')), 
     
-    # This is the endpoint for your React login
-    path('api-token-auth/', views.obtain_auth_token, name='api_token_auth'), 
+    # The exact endpoint your React app hits to generate a secure login token
+    path('api-token-auth/', obtain_auth_token, name='api_token_auth'),
 ]
